@@ -41,7 +41,7 @@ export default function AboutUs() {
               </p>
             </div>
 
-            {/* Inner Sub-Card: Official Sending Organization with Shield Icon */}
+            {/* Inner Sub-Card: Licensed P3MI Placement Agency with Shield Icon */}
             <div className="relative z-10 p-5 rounded-2xl bg-white/90 backdrop-blur-sm border border-black/[0.04] shadow-sm flex items-start gap-4">
               <div className="w-10 h-10 rounded-full bg-[#111729] text-white flex items-center justify-center shrink-0 shadow-sm">
                 {/* Shield Check Icon */}
@@ -62,10 +62,10 @@ export default function AboutUs() {
               </div>
               <div>
                 <div className="text-[11px] font-semibold text-[#111729] uppercase tracking-wider mb-1">
-                  OFFICIAL SENDING ORGANIZATION
+                  LICENSED P3MI PLACEMENT COMPANY
                 </div>
                 <p className="text-xs text-[#4B5565] leading-relaxed font-normal">
-                  Indonesia Licensed Migrant Worker Placement Company (P3MI) dispatching certified, high-caliber human resources to Japan.
+                  Indonesia Licensed Migrant Worker Placement Company (P3MI) dispatching qualified Indonesian workforce to Taiwan.
                 </p>
               </div>
             </div>
@@ -79,15 +79,15 @@ export default function AboutUs() {
             <CardWaveAccent variant="card-bottom" />
 
             <p className="text-base sm:text-lg lg:text-xl font-normal text-[#334155] leading-relaxed sm:leading-[1.6] relative z-10">
-              Our company, <strong className="text-[#111729] font-semibold">PT AQNESIA MULTI USAHA</strong> as an Indonesian manpower sending organization, has been dispatching many excellent human resources to Japan through the{" "}
-              <span className="text-[#111729] font-medium">Technical Intern Training Program</span>{" "}
-              and the{" "}
-              <span className="text-[#111729] font-medium">Specified Skilled Worker Program</span>.
+              Our company, <strong className="text-[#111729] font-semibold">PT AQNESIA MULTI USAHA</strong> as a licensed Indonesian Migrant Worker Placement Company (P3MI), specializes in recruiting and placing qualified human resources in Taiwan across the{" "}
+              <span className="text-[#111729] font-medium">Formal Industrial Sector</span>{" "}
+              and{" "}
+              <span className="text-[#111729] font-medium">Caregiving &amp; Welfare Programs</span>.
             </p>
           </div>
 
           {/* ========================================================
-              ROW 2, CARD 3 (4 cols): Training & Supply Commitment
+              ROW 2, CARD 3 (4 cols): Workforce Readiness & Supply Commitment
              ======================================================== */}
           <div className="lg:col-span-4 relative overflow-hidden rounded-[32px] bg-[#F2F5F7] p-7 sm:p-9 border border-[#E2E8F0]/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-xl hover:border-[#006FF9]/30 hover:-translate-y-1 flex flex-col justify-between group">
             <div>
@@ -108,7 +108,7 @@ export default function AboutUs() {
               </div>
 
               <p className="text-sm sm:text-[15px] text-[#4B5565] leading-relaxed font-normal">
-                We are committed to providing a stable supply of personnel equipped with the skills and knowledge that meet your company’s needs, and to developing work-ready personnel through an appropriate training system.
+                We are committed to providing a reliable supply of pre-screened, work-ready personnel equipped with the skills and readiness that meet your company’s operational requirements in Taiwan.
               </p>
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function AboutUs() {
               </div>
 
               <p className="text-sm sm:text-[15px] text-[#4B5565] leading-relaxed font-normal">
-                Furthermore, our staff possess extensive experience and professional expertise, and we manage the entire process from applicant selection, pre-departure training, to ongoing support in Japan. We have received high evaluations from Japanese companies and have built a strong track record as a trusted partner.
+                Furthermore, our staff possess extensive experience and professional expertise, managing the entire placement process from candidate selection, official documentation, to ongoing support in Taiwan. We have built a strong track record with partner employers.
               </p>
             </div>
           </div>
@@ -166,7 +166,7 @@ export default function AboutUs() {
               </div>
 
               <p className="text-sm sm:text-[15px] text-[#4B5565] leading-relaxed font-normal">
-                Going forward, we hope to further strengthen our cooperation with Japanese companies, not only in the field of human resources but also across a wide range of mutually beneficial areas, and to build long-term partnerships with Japanese enterprises.
+                Going forward, we aim to further strengthen our cooperation with Taiwanese companies and accredited overseas recruitment agencies across mutually beneficial areas to build long-term partnerships in Taiwan.
               </p>
             </div>
           </div>

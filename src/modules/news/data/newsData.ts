@@ -6,12 +6,12 @@ export const newsData: NewsItem[] = [
     id: "news-1",
     slug: "news-1",
     title: "Pre-Departure Orientation for New Taiwan Placement Batch",
-    category: "Training",
+    category: "Departure",
     date: "November 2026",
     excerpt:
-      "Intensive Mandarin language, workplace safety, and cultural readiness sessions completed ahead of departure to Taiwan.",
+      "Pre-departure briefing, workplace safety, and regulatory readiness sessions completed ahead of departure to Taiwan.",
     content:
-      "PT. AQNESIA MULTI USAHA successfully concluded the pre-departure orientation for our newest batch of Taiwan placement candidates. The program covered Mandarin communication skills, Taiwanese workplace etiquette, occupational safety standards, and living adaptation guidelines to ensure every participant transitions smoothly.",
+      "PT. AQNESIA MULTI USAHA successfully concluded the pre-departure orientation for our newest batch of Taiwan placement candidates. The briefing covered Taiwanese workplace etiquette, occupational safety standards, contract compliance, and living adaptation guidelines to ensure every participant transitions smoothly.",
     image: "/images/p3mi-video-first-frame.jpg",
   },
   {
@@ -23,7 +23,7 @@ export const newsData: NewsItem[] = [
     excerpt:
       "Direct evaluations and interviews with partner enterprises in Taipei and Taichung for skilled worker placements.",
     content:
-      "Representatives from partner manufacturing companies in Taiwan visited our training center in Surakarta to conduct direct interviews and skill assessments. This collaboration strengthens long-term placement pathways across formal industrial and skilled workforce schemes.",
+      "Representatives from partner manufacturing companies in Taiwan visited our office in Surakarta to conduct direct interviews and candidate selections. This collaboration strengthens long-term placement pathways across formal industrial and skilled workforce schemes.",
     image: "/images/optimized/88bda2231701411228ac9164.avif",
   },
   {

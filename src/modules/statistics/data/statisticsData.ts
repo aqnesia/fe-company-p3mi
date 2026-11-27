@@ -32,7 +32,7 @@ export const achievementTrendData: AchievementTrendPoint[] = [
     year: "2023",
     dispatched: 28,
     partners: 6,
-    highlight: "Initial Taiwan cohort & Surakarta training center launch",
+    highlight: "Initial Taiwan cohort & Surakarta headquarters launch",
   },
   {
     year: "2024",

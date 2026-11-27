@@ -15,14 +15,15 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "PT. AQNESIA MULTI USAHA adalah Perusahaan Penempatan Pekerja Migran Indonesia (P3MI) resmi dan terpercaya untuk penempatan kerja formal & caregiver ke Taiwan dengan pelatihan tersertifikasi di Surakarta.",
+    "PT. AQNESIA MULTI USAHA adalah Perusahaan Penempatan Pekerja Migran Indonesia (P3MI) resmi dan terpercaya untuk penempatan kerja formal & caregiver ke Taiwan.",
   keywords: [
     "P3MI",
+    "SIP3MI",
     "PT Aqnesia Multi Usaha",
     "Penempatan Kerja Taiwan",
     "Pekerja Migran Indonesia",
     "Lowongan Kerja Taiwan Resmi",
-    "LPK P3MI Surakarta",
+    "P3MI Resmi Surakarta",
     "Caregiver Taiwan",
     "Manufacturing Taiwan",
   ],
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "PT. AQNESIA MULTI USAHA | P3MI Resmi Penempatan Kerja Taiwan",
     description:
-      "Perusahaan Penempatan Pekerja Migran Indonesia (P3MI) resmi dengan pelatihan terakreditasi dan penempatan langsung ke mitra industri Taiwan.",
+      "Perusahaan Penempatan Pekerja Migran Indonesia (P3MI) resmi dengan penempatan langsung ke mitra industri di Taiwan.",
     type: "website",
     url: siteUrl,
     siteName: "PT. AQNESIA MULTI USAHA",
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "PT. AQNESIA MULTI USAHA | P3MI Resmi Penempatan Kerja Taiwan",
     description:
-      "Perusahaan Penempatan Pekerja Migran Indonesia (P3MI) resmi dengan pelatihan terakreditasi dan penempatan langsung ke mitra industri Taiwan.",
+      "Perusahaan Penempatan Pekerja Migran Indonesia (P3MI) resmi dengan penempatan langsung ke mitra industri di Taiwan.",
     images: ["/logo/logo.png"],
   },
 };

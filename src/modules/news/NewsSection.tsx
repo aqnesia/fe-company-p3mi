@@ -26,7 +26,7 @@ export default function NewsSection({ items = newsData }: NewsSectionProps) {
               News
             </h2>
             <p className="text-base sm:text-lg text-[#475569] leading-relaxed font-normal">
-              Latest updates on training batches, partner visits, and overseas placement programs.
+              Latest updates on departure batches, partner visits, and overseas placement programs.
             </p>
           </div>
 

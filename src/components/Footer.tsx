@@ -19,7 +19,7 @@ export default function Footer() {
               />
             </Link>
             <p className="text-sm text-[#677489] max-w-sm mb-6 leading-relaxed">
-              Digital product design and development agency based in Malang, Indonesia. Delivering UI/UX, web development, branding, illustration, and motion design worldwide.
+              Perusahaan Penempatan Pekerja Migran Indonesia (P3MI) resmi untuk penempatan kerja formal dan caregiver ke Taiwan.
             </p>
             <div className="text-sm text-[#111729] font-medium">
               Surakarta, Jawa Tengah, Indonesia

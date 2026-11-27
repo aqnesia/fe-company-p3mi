@@ -7,7 +7,9 @@ interface LicenseItem {
   code: string;
   title: string;
   number: string;
+  badge?: string;
   isPrimary?: boolean;
+  isPlaceholder?: boolean;
 }
 
 const COMPANY_IDENTITY = {
@@ -22,19 +24,17 @@ const COMPANY_IDENTITY = {
 const COMPANY_LICENSES: LicenseItem[] = [
   {
     code: "01",
-    title: "Technical Intern Sending Organization",
-    number: "2/452/HK.03.01/III/2024",
+    title: "SIP3MI — Indonesian Migrant Worker Placement License",
+    number: "[Official SIP3MI Number — Updating]",
+    badge: "Primary Legality",
     isPrimary: true,
+    isPlaceholder: true,
   },
   {
     code: "02",
-    title: "Overseas Migrant Worker Placement Business",
-    number: "16042300181250005",
-  },
-  {
-    code: "03",
-    title: "Training Center",
-    number: "30112200363970002",
+    title: "NIB — Business Identification Number (PT. AQNESIA MULTI USAHA)",
+    number: "[Official NIB Number — Updating]",
+    isPlaceholder: true,
   },
 ];
 
@@ -270,11 +270,11 @@ export default function CompanyProfile() {
             Official Licenses &amp; Permits
           </div>
           <div className="text-xs font-semibold text-[#111729]">
-            3 Licensed Accreditations
+            Official P3MI Legalities
           </div>
         </div>
 
-        {/* Tiered License Grid: Flagship 01 spans full width, 02 & 03 pair cleanly on md/xl */}
+        {/* Tiered License Grid: Flagship SIP3MI spans full width, NIB follows cleanly */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-5 flex-1">
           {COMPANY_LICENSES.map((license) => (
             <div
@@ -282,33 +282,46 @@ export default function CompanyProfile() {
               className={`${
                 license.isPrimary
                   ? "md:col-span-2 lg:col-span-1 xl:col-span-2 bg-[#F2F5F7] border border-[#E2E8F0]/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)] rounded-[28px] p-6 sm:p-8"
-                  : "bg-[#F2F5F7] border border-[#E2E8F0]/80 rounded-[24px] p-6 sm:p-7"
+                  : "md:col-span-2 lg:col-span-1 xl:col-span-2 bg-[#F2F5F7] border border-[#E2E8F0]/80 rounded-[24px] p-6 sm:p-7"
               } relative overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-[#111729]/25 flex flex-col justify-between gap-5 min-w-0 group`}
             >
               {license.isPrimary && <CardWaveAccent variant="card-banner" tone="light" />}
 
               <div className="relative z-10 flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <span className="inline-block text-xs font-bold tracking-wider text-[#111729] mb-1.5">
-                    LICENSE {license.code}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span className="inline-block text-xs font-bold tracking-wider text-[#111729]">
+                      LICENSE {license.code}
+                    </span>
+                    {license.badge && (
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white border border-[#E2E8F0] text-[11px] font-medium text-[#111729]">
+                        {license.badge}
+                      </span>
+                    )}
+                  </div>
                   <h4 className="text-sm sm:text-base font-medium text-[#475569] leading-snug">
                     {license.title}
                   </h4>
                 </div>
 
-                <CopyActionButton
-                  value={license.number}
-                  itemLabel={`${license.title} license number`}
-                  surface="light"
-                />
+                {!license.isPlaceholder && (
+                  <CopyActionButton
+                    value={license.number}
+                    itemLabel={`${license.title} license number`}
+                    surface="light"
+                  />
+                )}
               </div>
 
               <div className="relative z-10 pt-3 border-t border-[#E2E8F0] min-w-0">
                 <div
                   className={`${
-                    license.isPrimary ? "text-xl sm:text-2xl lg:text-[26px]" : "text-lg sm:text-xl"
-                  } font-bold tracking-tight text-[#111729] tabular-nums break-all sm:break-words`}
+                    license.isPlaceholder
+                      ? "text-sm sm:text-base font-medium text-[#64748B]"
+                      : license.isPrimary
+                      ? "text-xl sm:text-2xl lg:text-[26px] font-bold tracking-tight text-[#111729] tabular-nums"
+                      : "text-lg sm:text-xl font-bold tracking-tight text-[#111729] tabular-nums"
+                  } break-all sm:break-words`}
                 >
                   {license.number}
                 </div>

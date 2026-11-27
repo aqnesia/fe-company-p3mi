@@ -39,7 +39,7 @@ export default function NewsListModule({ items = newsData }: NewsListModuleProps
               News &amp; Updates
             </h1>
             <p className="text-base sm:text-lg text-[#475569] max-w-2xl leading-relaxed">
-              Latest updates on training batches, partner visits, and overseas placement programs.
+              Latest updates on departure batches, partner visits, and overseas placement programs.
             </p>
           </div>
 

@@ -5,14 +5,14 @@ import { NewsListModule, getNewsList } from "@/modules/news";
 export const metadata: Metadata = {
   title: "News | P3MI - PT. AQNESIA MULTI USAHA",
   description:
-    "Berita terbaru seputar angkatan pelatihan, kunjungan mitra industri Taiwan, dan program penempatan kerja luar negeri PT. AQNESIA MULTI USAHA.",
+    "Berita terbaru seputar angkatan keberangkatan PMI, kunjungan mitra industri Taiwan, dan program penempatan kerja luar negeri PT. AQNESIA MULTI USAHA.",
   alternates: {
     canonical: "/news",
   },
   openGraph: {
     title: "News | P3MI - PT. AQNESIA MULTI USAHA",
     description:
-      "Informasi terbaru pelatihan, mitra industri Taiwan, dan program penempatan PT. AQNESIA MULTI USAHA.",
+      "Informasi terbaru keberangkatan PMI, mitra industri Taiwan, dan program penempatan PT. AQNESIA MULTI USAHA.",
     type: "website",
     url: "/news",
   },
