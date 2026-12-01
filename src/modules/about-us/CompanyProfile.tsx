@@ -48,6 +48,7 @@ function CopyActionButton({
   copyLabel = "Copy",
   copiedLabel = "Copied",
   failedLabel = "Copy failed",
+  tooltipPlacement = "bottom",
 }: {
   value: string;
   itemLabel: string;
@@ -55,6 +56,7 @@ function CopyActionButton({
   copyLabel?: string;
   copiedLabel?: string;
   failedLabel?: string;
+  tooltipPlacement?: "top" | "bottom";
 }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const [liveMessage, setLiveMessage] = useState("");
@@ -155,7 +157,9 @@ function CopyActionButton({
       {/* External live-region feedback bubble (visibility managed via opacity only for screen reader reliability) */}
       <span
         role="status"
-        className={`pointer-events-none absolute top-full mt-1.5 right-0 z-20 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap shadow-md transition-opacity duration-150 ${bubbleThemeClass} ${
+        className={`pointer-events-none absolute right-0 z-20 px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap shadow-md transition-opacity duration-150 ${
+          tooltipPlacement === "top" ? "bottom-full mb-1.5" : "top-full mt-1.5"
+        } ${bubbleThemeClass} ${
           liveMessage ? "opacity-100" : "opacity-0"
         }`}
       >
@@ -314,6 +318,20 @@ export default function CompanyProfile({ locale = "en" }: { locale?: Locale }) {
                     {license.title}
                   </h4>
                 </div>
+              </div>
+
+              <div className="relative z-10 pt-3 border-t border-[#E2E8F0] min-w-0 flex items-center justify-between gap-4">
+                <div
+                  className={`${
+                    license.isPlaceholder
+                      ? "text-sm sm:text-base font-normal text-[#64748B]"
+                      : license.isPrimary
+                      ? "text-xl sm:text-2xl lg:text-[26px] font-medium tracking-tight text-[#111729] tabular-nums"
+                      : "text-lg sm:text-xl font-medium tracking-tight text-[#111729] tabular-nums"
+                  } break-all sm:break-words min-w-0`}
+                >
+                  {license.number}
+                </div>
 
                 {!license.isPlaceholder && (
                   <CopyActionButton
@@ -323,22 +341,9 @@ export default function CompanyProfile({ locale = "en" }: { locale?: Locale }) {
                     copyLabel={t.copy}
                     copiedLabel={t.copied}
                     failedLabel={t.copyFailed}
+                    tooltipPlacement="top"
                   />
                 )}
-              </div>
-
-              <div className="relative z-10 pt-3 border-t border-[#E2E8F0] min-w-0">
-                <div
-                  className={`${
-                    license.isPlaceholder
-                      ? "text-sm sm:text-base font-normal text-[#64748B]"
-                      : license.isPrimary
-                      ? "text-xl sm:text-2xl lg:text-[26px] font-medium tracking-tight text-[#111729] tabular-nums"
-                      : "text-lg sm:text-xl font-medium tracking-tight text-[#111729] tabular-nums"
-                  } break-all sm:break-words`}
-                >
-                  {license.number}
-                </div>
               </div>
             </div>
           ))}
