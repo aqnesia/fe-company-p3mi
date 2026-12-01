@@ -176,12 +176,13 @@ export default function CompanyProfile({ locale = "en" }: { locale?: Locale }) {
       badge: t.primaryBadge,
       isPrimary: true,
     },
-    {
-      code: "02",
-      title: t.nibTitle,
-      number: t.nibPlaceholder,
-      isPlaceholder: true,
-    },
+    // Hidden temporarily until official NIB number is provided
+    // {
+    //   code: "02",
+    //   title: t.nibTitle,
+    //   number: t.nibPlaceholder,
+    //   isPlaceholder: true,
+    // },
   ];
 
   return (

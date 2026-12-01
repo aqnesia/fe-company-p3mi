@@ -45,16 +45,6 @@ export default function Footer({ locale = "en" }: FooterProps) {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="https://www.facebook.com/profile.php?id=100088159598618"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-[#677489] hover:text-[#C62931] transition-colors"
-                >
-                  Facebook
-                </a>
-              </li>
-              <li>
-                <a
                   href="https://www.instagram.com/aqnesia_p3mi"
                   target="_blank"
                   rel="noopener noreferrer"
