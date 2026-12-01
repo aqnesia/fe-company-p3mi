@@ -54,7 +54,7 @@ export default function DeparturesManager() {
             Kelola Departures ({items.length})
           </h1>
           <p className="text-sm text-[#111729]/70 mt-1">
-            Daftar penempatan kerja yang tampil di halaman utama.
+            Daftar penempatan kerja yang tampil di halaman utama (otomatis urut tanggal terbaru).
           </p>
         </div>
 
@@ -109,9 +109,8 @@ export default function DeparturesManager() {
                   />
                 </div>
                 <div className="p-4 space-y-1">
-                  <div className="text-xs text-[#111729]/60">Urutan #{item.sort_order}</div>
+                  <div className="text-xs text-[#111729]/60">{item.date}</div>
                   <h2 className="text-base font-semibold text-[#111729]">{item.field}</h2>
-                  <p className="text-xs text-[#111729]/75">{item.date}</p>
                   <p className="text-xs text-[#111729]/75">{item.location}</p>
                 </div>
               </div>

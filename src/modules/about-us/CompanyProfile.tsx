@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { CardWaveAccent } from "@/components/WaveBackdrop";
+import { Locale, getDictionary } from "@/lib/i18n";
 
 interface LicenseItem {
   code: string;
@@ -14,29 +15,11 @@ interface LicenseItem {
 
 const COMPANY_IDENTITY = {
   companyName: "PT. AQNESIA MULTI USAHA",
-  establishment: "4th April 2023",
   director: "ANDRIAN REFIANTO",
   locationLabel: "PT AQNESIA MULTI USAHA",
   locationAddress:
     "JL. DR. MOEWARDI NO. 17, PURWOSARI, Laweyan, Surakarta, Jawa Tengah, Indonesia 57142",
 };
-
-const COMPANY_LICENSES: LicenseItem[] = [
-  {
-    code: "01",
-    title: "SIP3MI — Indonesian Migrant Worker Placement License",
-    number: "[Official SIP3MI Number — Updating]",
-    badge: "Primary Legality",
-    isPrimary: true,
-    isPlaceholder: true,
-  },
-  {
-    code: "02",
-    title: "NIB — Business Identification Number (PT. AQNESIA MULTI USAHA)",
-    number: "[Official NIB Number — Updating]",
-    isPlaceholder: true,
-  },
-];
 
 let lastAnnouncement = "";
 
@@ -62,10 +45,16 @@ function CopyActionButton({
   value,
   itemLabel,
   surface = "light",
+  copyLabel = "Copy",
+  copiedLabel = "Copied",
+  failedLabel = "Copy failed",
 }: {
   value: string;
   itemLabel: string;
   surface?: "light" | "dark";
+  copyLabel?: string;
+  copiedLabel?: string;
+  failedLabel?: string;
 }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const [liveMessage, setLiveMessage] = useState("");
@@ -79,7 +68,7 @@ function CopyActionButton({
 
   const announce = (ok: boolean) => {
     if (timerRef.current) clearTimeout(timerRef.current);
-    let nextMessage = ok ? "Copied" : "Copy failed";
+    let nextMessage = ok ? copiedLabel : failedLabel;
     if (nextMessage === lastAnnouncement) {
       nextMessage += "\u00A0";
     }
@@ -115,12 +104,12 @@ function CopyActionButton({
 
   const buttonThemeClass =
     surface === "dark"
-      ? "bg-[#111729] border border-[#64748B] text-[#E2E8F0] hover:border-[#60A5FA] hover:text-white active:scale-[0.98]"
-      : "bg-white border border-[#64748B] text-[#111729] hover:border-[#006FF9] hover:text-[#005FD6] active:scale-[0.98]";
+      ? "bg-[#111729] border border-[#64748B] text-[#E2E8F0] hover:border-white hover:text-white active:scale-[0.98]"
+      : "bg-white border border-[#64748B] text-[#111729] hover:border-[#111729] hover:text-[#111729] active:scale-[0.98]";
 
   const bubbleThemeClass =
     surface === "dark"
-      ? "bg-[#111729] border border-[#60A5FA]/60 text-white"
+      ? "bg-[#111729] border border-white/40 text-white"
       : "bg-[#111729] border border-[#111729] text-white";
 
   return (
@@ -130,11 +119,11 @@ function CopyActionButton({
         onClick={handleCopy}
         data-copied={isCopied ? "" : undefined}
         data-failed={isFailed ? "" : undefined}
-        className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FF9] ${buttonThemeClass}`}
+        className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111729] ${buttonThemeClass}`}
       >
         {isCopied ? (
           <svg
-            className="w-3.5 h-3.5 text-[#38BDF8] shrink-0"
+            className="w-3.5 h-3.5 text-[#111729] shrink-0"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -159,7 +148,7 @@ function CopyActionButton({
             />
           </svg>
         )}
-        <span>Copy</span>
+        <span>{copyLabel}</span>
         <span className="sr-only">{` ${itemLabel}`}</span>
       </button>
 
@@ -176,26 +165,44 @@ function CopyActionButton({
   );
 }
 
-export default function CompanyProfile() {
+export default function CompanyProfile({ locale = "en" }: { locale?: Locale }) {
+  const t = getDictionary(locale).companyProfile;
+
+  const companyLicenses: LicenseItem[] = [
+    {
+      code: "01",
+      title: t.sip3miTitle,
+      number: "1604230018125",
+      badge: t.primaryBadge,
+      isPrimary: true,
+    },
+    {
+      code: "02",
+      title: t.nibTitle,
+      number: t.nibPlaceholder,
+      isPlaceholder: true,
+    },
+  ];
+
   return (
     <div className="lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
       {/* ========================================================
           LEFT COLUMN (5 cols): Corporate Identity & Office Dossier
          ======================================================== */}
-      <div className="lg:col-span-5 relative overflow-hidden rounded-[32px] bg-[#F2F5F7] text-[#111729] p-6 sm:p-8 lg:p-10 border border-[#E2E8F0]/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-xl hover:border-[#006FF9]/30 flex flex-col justify-between gap-8 group">
+      <div className="lg:col-span-5 relative overflow-hidden rounded-[32px] bg-[#F2F5F7] text-[#111729] p-6 sm:p-8 lg:p-10 border border-[#E2E8F0]/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-xl hover:border-[#111729]/25 flex flex-col justify-between gap-8 group">
         <CardWaveAccent variant="card-top" tone="light" />
         <div className="relative z-10 min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#111729] mb-2">
-            CORPORATE DOSSIER
+          <p className="text-[11px] font-medium uppercase tracking-widest text-[#111729] mb-2">
+            {t.dossier}
           </p>
-          <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111729] mb-6">
-            Company Profile
+          <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#111729] mb-6">
+            {t.title}
           </h3>
 
           {/* Company Name */}
           <div className="pb-5 border-b border-[#E2E8F0]">
-            <div className="text-xs font-medium text-[#475569] mb-1">Company Name</div>
-            <div className="text-lg sm:text-xl font-bold tracking-tight text-[#111729] break-words">
+            <div className="text-xs font-normal text-[#475569] mb-1">{t.companyNameLabel}</div>
+            <div className="text-lg sm:text-xl font-medium tracking-tight text-[#111729] break-words">
               {COMPANY_IDENTITY.companyName}
             </div>
           </div>
@@ -203,16 +210,16 @@ export default function CompanyProfile() {
           {/* Establishment & Representative Director */}
           <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-4 pt-5">
             <div className="min-w-0">
-              <div className="text-xs font-medium text-[#475569] mb-1">Establishment</div>
-              <div className="text-sm sm:text-base font-semibold text-[#111729]">
-                {COMPANY_IDENTITY.establishment}
+              <div className="text-xs font-normal text-[#475569] mb-1">{t.establishmentLabel}</div>
+              <div className="text-sm sm:text-base font-medium text-[#111729]">
+                {t.establishmentValue}
               </div>
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-medium text-[#475569] mb-1">
-                Representative Director
+              <div className="text-xs font-normal text-[#475569] mb-1">
+                {t.directorLabel}
               </div>
-              <div className="text-sm sm:text-base font-semibold text-[#111729] break-words">
+              <div className="text-sm sm:text-base font-medium text-[#111729] break-words">
                 {COMPANY_IDENTITY.director}
               </div>
             </div>
@@ -224,7 +231,7 @@ export default function CompanyProfile() {
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-2.5 min-w-0">
               <svg
-                className="w-4 h-4 text-[#006FF9] shrink-0"
+                className="w-4 h-4 text-[#111729] shrink-0"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -242,7 +249,7 @@ export default function CompanyProfile() {
                   d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
                 />
               </svg>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#111729]">
+              <span className="text-xs font-medium uppercase tracking-wider text-[#111729]">
                 {COMPANY_IDENTITY.locationLabel}
               </span>
             </div>
@@ -251,6 +258,9 @@ export default function CompanyProfile() {
               value={COMPANY_IDENTITY.locationAddress}
               itemLabel="Main Office address"
               surface="light"
+              copyLabel={t.copy}
+              copiedLabel={t.copied}
+              failedLabel={t.copyFailed}
             />
           </div>
 
@@ -266,17 +276,17 @@ export default function CompanyProfile() {
       <div className="lg:col-span-7 flex flex-col justify-between gap-4 sm:gap-5 min-w-0">
         {/* Header Bar */}
         <div className="flex flex-wrap items-baseline justify-between gap-2 px-1">
-          <div className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
-            Official Licenses &amp; Permits
+          <div className="text-xs font-medium uppercase tracking-wider text-[#475569]">
+            {t.licensesHeading}
           </div>
-          <div className="text-xs font-semibold text-[#111729]">
-            Official P3MI Legalities
+          <div className="text-xs font-medium text-[#111729]">
+            {t.licensesSub}
           </div>
         </div>
 
         {/* Tiered License Grid: Flagship SIP3MI spans full width, NIB follows cleanly */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-5 flex-1">
-          {COMPANY_LICENSES.map((license) => (
+          {companyLicenses.map((license) => (
             <div
               key={license.code}
               className={`${
@@ -290,16 +300,16 @@ export default function CompanyProfile() {
               <div className="relative z-10 flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                    <span className="inline-block text-xs font-bold tracking-wider text-[#111729]">
-                      LICENSE {license.code}
+                    <span className="inline-block text-xs font-medium tracking-wider text-[#111729]">
+                      {t.licensePrefix} {license.code}
                     </span>
                     {license.badge && (
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white border border-[#E2E8F0] text-[11px] font-medium text-[#111729]">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white border border-[#E2E8F0] text-[11px] font-normal text-[#111729]">
                         {license.badge}
                       </span>
                     )}
                   </div>
-                  <h4 className="text-sm sm:text-base font-medium text-[#475569] leading-snug">
+                  <h4 className="text-sm sm:text-base font-normal text-[#475569] leading-snug">
                     {license.title}
                   </h4>
                 </div>
@@ -309,6 +319,9 @@ export default function CompanyProfile() {
                     value={license.number}
                     itemLabel={`${license.title} license number`}
                     surface="light"
+                    copyLabel={t.copy}
+                    copiedLabel={t.copied}
+                    failedLabel={t.copyFailed}
                   />
                 )}
               </div>
@@ -317,10 +330,10 @@ export default function CompanyProfile() {
                 <div
                   className={`${
                     license.isPlaceholder
-                      ? "text-sm sm:text-base font-medium text-[#64748B]"
+                      ? "text-sm sm:text-base font-normal text-[#64748B]"
                       : license.isPrimary
-                      ? "text-xl sm:text-2xl lg:text-[26px] font-bold tracking-tight text-[#111729] tabular-nums"
-                      : "text-lg sm:text-xl font-bold tracking-tight text-[#111729] tabular-nums"
+                      ? "text-xl sm:text-2xl lg:text-[26px] font-medium tracking-tight text-[#111729] tabular-nums"
+                      : "text-lg sm:text-xl font-medium tracking-tight text-[#111729] tabular-nums"
                   } break-all sm:break-words`}
                 >
                   {license.number}

@@ -2,8 +2,10 @@
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { heroData } from "./data/heroData";
+import { Locale, getDictionary } from "@/lib/i18n";
 
-export default function Hero() {
+export default function Hero({ locale = "en" }: { locale?: Locale }) {
+  const t = getDictionary(locale).hero;
   const sectionRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const textContentRef = useRef<HTMLDivElement>(null);
@@ -462,14 +464,14 @@ export default function Hero() {
               <span
                 className="block animate-[heroFadeInUp_0.8s_cubic-bezier(0.16,1,0.3,1)_both]"
               >
-                {heroData.headlinePart1}
+                {t.headlinePart1}
               </span>
 
               {/* Line 2: Keep vertically stationary so inline slot and morph video never desync */}
               <span
                 className="inline-flex items-center justify-center flex-wrap min-[380px]:flex-nowrap gap-x-1.5 sm:gap-x-3 gap-y-1 sm:gap-y-2"
               >
-                <span className="whitespace-nowrap">{heroData.headlinePart2}</span>
+                <span className="whitespace-nowrap">{t.headlinePart2}</span>
 
                 {/* Inline Capsule Spacer (Shows poster on SSR before JS; becomes transparent spacer once video is ready) */}
                 <span
@@ -490,7 +492,7 @@ export default function Hero() {
                   )}
                 </span>
 
-                <span className="whitespace-nowrap">{heroData.headlinePart3}</span>
+                <span className="whitespace-nowrap">{t.headlinePart3}</span>
               </span>
             </h1>
 
@@ -498,7 +500,7 @@ export default function Hero() {
             <p
               className="text-sm sm:text-base md:text-lg lg:text-xl text-[#677489] max-w-2xl mx-auto leading-relaxed font-normal px-2 animate-[heroFadeInUp_0.8s_cubic-bezier(0.16,1,0.3,1)_160ms_both]"
             >
-              {heroData.description}
+              {t.description}
             </p>
           </div>
         </div>
@@ -532,7 +534,7 @@ export default function Hero() {
             type="button"
             onClick={togglePlay}
             className="absolute inset-0 m-auto z-30 w-12 h-12 sm:w-18 sm:h-18 lg:w-20 lg:h-20 rounded-full bg-white/95 backdrop-blur-sm border border-white/40 flex items-center justify-center text-[#111729] hover:scale-105 active:scale-95 transition-transform shadow-2xl opacity-0 pointer-events-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FF9]"
-            aria-label={isPlaying ? "Pause video" : "Play video"}
+            aria-label={isPlaying ? t.pauseVideo : t.playVideo}
           >
             {isPlaying ? (
               <svg className="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">

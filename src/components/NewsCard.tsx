@@ -2,9 +2,11 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { NewsItem } from "@/modules/news/types";
+import { Locale, withLocale } from "@/lib/i18n";
 
 interface NewsCardProps {
   item: NewsItem;
+  locale?: Locale;
   sizes?: string;
   ctaLabel?: string;
   showExcerpt?: boolean;
@@ -12,11 +14,15 @@ interface NewsCardProps {
 
 export default function NewsCard({
   item,
+  locale = "en",
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw",
   ctaLabel = "Read more",
   showExcerpt = true,
 }: NewsCardProps) {
-  const articleHref = `/news/${encodeURIComponent(String(item.slug || item.id))}`;
+  const articleHref = withLocale(
+    locale,
+    `/news/${encodeURIComponent(String(item.slug || item.id))}`
+  );
   const isBackendUpload = item.image.startsWith("/uploads/");
 
   return (

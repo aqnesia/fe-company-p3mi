@@ -10,10 +10,14 @@ interface NewsRecord {
   id: number;
   slug: string;
   title: string;
+  title_zh?: string;
   category: string;
+  category_zh?: string;
   date: string;
   excerpt: string;
+  excerpt_zh?: string;
   content: string;
+  content_zh?: string;
   image: string;
 }
 
@@ -24,11 +28,15 @@ interface NewsFormProps {
 
 const EMPTY_FORM = {
   title: "",
+  title_zh: "",
   slug: "",
-  category: "Training",
+  category: "Departure",
+  category_zh: "",
   date: "",
   excerpt: "",
+  excerpt_zh: "",
   content: "",
+  content_zh: "",
   image: "",
 };
 
@@ -63,11 +71,15 @@ export default function NewsForm({ mode, newsId }: NewsFormProps) {
 
       setForm({
         title: res.data.title,
+        title_zh: res.data.title_zh ?? "",
         slug: res.data.slug,
         category: res.data.category,
+        category_zh: res.data.category_zh ?? "",
         date: toDateInputValue(res.data.date),
         excerpt: res.data.excerpt,
+        excerpt_zh: res.data.excerpt_zh ?? "",
         content: res.data.content,
+        content_zh: res.data.content_zh ?? "",
         image: res.data.image,
       });
     }
@@ -235,6 +247,71 @@ export default function NewsForm({ mode, newsId }: NewsFormProps) {
               required
               className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] text-sm text-[#111729]"
             />
+          </div>
+
+          <div className="pt-4 border-t border-[#E2E8F0] space-y-4">
+            <div>
+              <h2 className="text-sm font-medium text-[#111729]">
+                Versi Bahasa Mandarin Tradisional (繁體中文 / Taiwan) — Opsional
+              </h2>
+              <p className="text-xs text-[#475569] mt-0.5">
+                Ditampilkan saat pengunjung memilih bahasa 繁體中文 (`/zh-TW`). Jika dikosongkan, otomatis menampilkan versi utama di atas.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-medium text-[#111729] mb-1.5">
+                  Judul Berita (繁體中文)
+                </label>
+                <input
+                  type="text"
+                  value={form.title_zh}
+                  onChange={(e) => setForm({ ...form, title_zh: e.target.value })}
+                  placeholder="新一梯次赴台行前說明會圓滿完成"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] text-sm text-[#111729]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-[#111729] mb-1.5">
+                  Kategori (繁體中文)
+                </label>
+                <input
+                  type="text"
+                  value={form.category_zh}
+                  onChange={(e) => setForm({ ...form, category_zh: e.target.value })}
+                  placeholder="出境動態 / 合作夥伴 / 專案計畫"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] text-sm text-[#111729]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-[#111729] mb-1.5">
+                Ringkasan Singkat (繁體中文)
+              </label>
+              <textarea
+                rows={2}
+                value={form.excerpt_zh}
+                onChange={(e) => setForm({ ...form, excerpt_zh: e.target.value })}
+                placeholder="行前簡報與職場安全規範說明已於赴台前順利完成..."
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] text-sm text-[#111729]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-[#111729] mb-1.5">
+                Isi Artikel Lengkap (繁體中文)
+              </label>
+              <textarea
+                rows={5}
+                value={form.content_zh}
+                onChange={(e) => setForm({ ...form, content_zh: e.target.value })}
+                placeholder="輸入完整繁體中文文章內容..."
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] text-sm text-[#111729]"
+              />
+            </div>
           </div>
 
           {error && <p className="text-xs text-red-700">{error}</p>}

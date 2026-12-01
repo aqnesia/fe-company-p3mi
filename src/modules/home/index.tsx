@@ -5,19 +5,20 @@ import { WaveMotionScope } from "@/components/WaveBackdrop";
 import Hero from "./Hero";
 import { AboutUs } from "@/modules/about-us";
 import { Partners } from "@/modules/partners";
-import { Services } from "@/modules/services";
-import { Statistics } from "@/modules/statistics";
+// import { Services } from "@/modules/services";
+// import { Statistics } from "@/modules/statistics";
 import { NewsSection, getNewsList } from "@/modules/news";
 import { DeparturesSection, getDeparturesList } from "@/modules/departures";
+import { Locale } from "@/lib/i18n";
 
-async function NewsLoader() {
-  const items = await getNewsList();
-  return <NewsSection items={items} />;
+async function NewsLoader({ locale }: { locale: Locale }) {
+  const items = await getNewsList(locale);
+  return <NewsSection items={items} locale={locale} />;
 }
 
-async function DeparturesLoader() {
-  const items = await getDeparturesList();
-  return <DeparturesSection items={items} />;
+async function DeparturesLoader({ locale }: { locale: Locale }) {
+  const items = await getDeparturesList(locale);
+  return <DeparturesSection items={items} locale={locale} />;
 }
 
 function SectionSkeleton({ id }: { id: string }) {
@@ -35,7 +36,7 @@ function SectionSkeleton({ id }: { id: string }) {
   );
 }
 
-export default function HomeModule() {
+export default function HomeModule({ locale = "en" }: { locale?: Locale }) {
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#111729]">
       {/* Accessible skip link */}
@@ -44,27 +45,28 @@ export default function HomeModule() {
       </a>
 
       {/* Persistent & Responsive Navbars */}
-      <Navbar />
+      <Navbar locale={locale} />
 
       {/* Main Semantic Page Content */}
       <main id="main" className="flex-1">
-        <Hero />
+        <Hero locale={locale} />
         <WaveMotionScope>
-          <AboutUs />
-          <Partners />
-          <Services />
-          <Statistics />
+          <AboutUs locale={locale} />
+          <Partners locale={locale} />
+          {/* Hidden temporarily until workflow & sector content is finalized */}
+          {/* <Services /> */}
+          {/* Hidden temporarily while program is newly launching */}
+          {/* <Statistics /> */}
           <Suspense fallback={<SectionSkeleton id="news" />}>
-            <NewsLoader />
+            <NewsLoader locale={locale} />
           </Suspense>
           <Suspense fallback={<SectionSkeleton id="departures" />}>
-            <DeparturesLoader />
+            <DeparturesLoader locale={locale} />
           </Suspense>
         </WaveMotionScope>
       </main>
 
-      {/* Site Footer */}
-      <Footer />
+      <Footer locale={locale} />
     </div>
   );
 }

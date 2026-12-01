@@ -55,7 +55,7 @@ export default function NewsManager() {
             Kelola News ({items.length})
           </h1>
           <p className="text-sm text-[#111729]/70 mt-1">
-            Daftar berita yang tampil di Home, `/news`, dan halaman detail artikel.
+            Daftar berita yang tampil di Home dan /news (otomatis urut tanggal terbaru).
           </p>
         </div>
 

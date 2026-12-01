@@ -1,15 +1,26 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Locale, getDictionary, withLocale } from "@/lib/i18n";
 
-export default function Footer() {
+interface FooterProps {
+  locale?: Locale;
+}
+
+export default function Footer({ locale = "en" }: FooterProps) {
+  const t = getDictionary(locale);
+
   return (
     <footer id="footer" className="bg-white border-t border-[#E8ECEF] pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-16">
           {/* Brand Col */}
           <div className="lg:col-span-2">
-            <Link href="/" className="inline-block mb-4" aria-label="PT. Aqnesia Multi Usaha">
+            <Link
+              href={withLocale(locale, "/")}
+              className="inline-block mb-4"
+              aria-label="PT. Aqnesia Multi Usaha"
+            >
               <Image
                 src="/logo/logo.png"
                 alt="PT. Aqnesia Multi Usaha"
@@ -19,20 +30,17 @@ export default function Footer() {
               />
             </Link>
             <p className="text-sm text-[#677489] max-w-sm mb-6 leading-relaxed">
-              Perusahaan Penempatan Pekerja Migran Indonesia (P3MI) resmi untuk penempatan kerja formal dan caregiver ke Taiwan.
+              {t.footer.description}
             </p>
             <div className="text-sm text-[#111729] font-medium">
-              Surakarta, Jawa Tengah, Indonesia
+              {t.footer.location}
             </div>
           </div>
 
-
-          
-
           {/* Connect / Socials */}
           <div>
-            <h3 className="text-sm font-bold text-[#111729] tracking-wider uppercase mb-4">
-              Connect
+            <h3 className="text-sm font-medium text-[#111729] tracking-wider uppercase mb-4">
+              {t.footer.connect}
             </h3>
             <ul className="space-y-3">
               <li>
@@ -76,8 +84,8 @@ export default function Footer() {
 
           {/* Main Office Map (Rightmost 2 cols) */}
           <div className="md:col-span-2 lg:col-span-2">
-            <h3 className="text-sm font-semibold text-[#111729] tracking-wider uppercase mb-4">
-              Main Office
+            <h3 className="text-sm font-medium text-[#111729] tracking-wider uppercase mb-4">
+              {t.footer.mainOffice}
             </h3>
             <div className="bg-[#F2F5F7] border border-[#E2E8F0] rounded-[20px] p-3 space-y-3">
               <div className="relative w-full h-44 sm:h-48 rounded-2xl overflow-hidden border border-[#E2E8F0] bg-white">
@@ -100,7 +108,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-[#111729] hover:opacity-75 transition-opacity w-fit"
                 >
-                  <span>Open in Google Maps</span>
+                  <span>{t.footer.openMaps}</span>
                   <svg
                     className="w-3.5 h-3.5"
                     fill="none"
@@ -119,13 +127,13 @@ export default function Footer() {
 
         {/* Bottom copyright */}
         <div className="pt-8 border-t border-[#E8ECEF] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#677489]">
-          <p>© 2026 P3MI. All rights reserved.</p>
+          <p>{t.footer.copyright}</p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy" className="hover:text-[#006FF9] transition-colors">
-              Privacy Policy
+            <Link href={withLocale(locale, "/#about")} className="hover:text-[#111729] transition-colors">
+              {t.footer.privacy}
             </Link>
-            <Link href="/terms" className="hover:text-[#006FF9] transition-colors">
-              Terms of Service
+            <Link href={withLocale(locale, "/#about")} className="hover:text-[#111729] transition-colors">
+              {t.footer.terms}
             </Link>
           </div>
         </div>

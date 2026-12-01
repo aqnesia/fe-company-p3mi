@@ -4,12 +4,18 @@ import { newsData } from "./data/newsData";
 import { NewsItem } from "./types";
 import { SectionWaveBackground } from "@/components/WaveBackdrop";
 import NewsCard from "@/components/NewsCard";
+import { Locale, getDictionary, withLocale } from "@/lib/i18n";
 
 interface NewsSectionProps {
   items?: NewsItem[];
+  locale?: Locale;
 }
 
-export default function NewsSection({ items = newsData }: NewsSectionProps) {
+export default function NewsSection({
+  items = newsData,
+  locale = "en",
+}: NewsSectionProps) {
+  const t = getDictionary(locale).news;
   const displayItems = items.slice(0, 4);
 
   return (
@@ -23,18 +29,18 @@ export default function NewsSection({ items = newsData }: NewsSectionProps) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-14">
           <div className="max-w-3xl">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#111729] mb-4">
-              News
+              {t.title}
             </h2>
             <p className="text-base sm:text-lg text-[#475569] leading-relaxed font-normal">
-              Latest updates on departure batches, partner visits, and overseas placement programs.
+              {t.subtitle}
             </p>
           </div>
 
           <Link
-            href="/news"
+            href={withLocale(locale, "/news")}
             className="inline-flex items-center gap-2 text-sm font-medium text-[#111729] hover:opacity-75 transition-opacity shrink-0 group"
           >
-            <span>View All News</span>
+            <span>{t.viewAll}</span>
             <svg
               className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
               fill="none"
@@ -48,11 +54,27 @@ export default function NewsSection({ items = newsData }: NewsSectionProps) {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {displayItems.map((item) => (
-            <NewsCard key={item.id} item={item} />
-          ))}
-        </div>
+        {displayItems.length === 0 ? (
+          <div className="bg-[#F2F5F7] border border-[#E2E8F0]/80 rounded-[24px] p-8 sm:p-10 text-center">
+            <p className="text-sm sm:text-base font-medium text-[#111729]">
+              {t.emptyTitle}
+            </p>
+            <p className="text-xs sm:text-sm text-[#475569] mt-1">
+              {t.emptyDesc}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {displayItems.map((item) => (
+              <NewsCard
+                key={item.id}
+                item={item}
+                locale={locale}
+                ctaLabel={t.readMore}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

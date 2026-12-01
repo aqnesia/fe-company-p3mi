@@ -1,8 +1,11 @@
 import React from "react";
 import CompanyProfile from "./CompanyProfile";
 import { CardWaveAccent, SectionWaveBackground } from "@/components/WaveBackdrop";
+import { Locale, getDictionary } from "@/lib/i18n";
 
-export default function AboutUs() {
+export default function AboutUs({ locale = "en" }: { locale?: Locale }) {
+  const t = getDictionary(locale).about;
+
   return (
     <section
       id="about"
@@ -14,11 +17,10 @@ export default function AboutUs() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Bento Grid Container - Asymmetrical Futuristic Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-          
           {/* ========================================================
               ROW 1, CARD 1 (5 cols): Greetings & Brand Identity
              ======================================================== */}
-          <div className="lg:col-span-5 relative overflow-hidden rounded-[32px] bg-[#F2F5F7] p-7 sm:p-10 border border-[#E2E8F0]/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-xl hover:border-[#006FF9]/30 hover:-translate-y-1 flex flex-col justify-between group">
+          <div className="lg:col-span-5 relative overflow-hidden rounded-[32px] bg-[#F2F5F7] p-7 sm:p-10 border border-[#E2E8F0]/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-xl hover:border-[#111729]/25 hover:-translate-y-1 flex flex-col justify-between group">
             {/* Flowing Wave Corner Accent */}
             <CardWaveAccent variant="card-top" />
 
@@ -26,18 +28,18 @@ export default function AboutUs() {
               {/* Badge: Light #F2F5F7 pill matching cards */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2F5F7] border border-[#E2E8F0] text-[#111729] text-xs font-medium tracking-wide w-fit mb-6">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#111729] animate-pulse" />
-                About us
+                {t.badge}
               </div>
 
               {/* Title & Company Name (Clean & Refined, Not Overly Bold) */}
               <h2
                 id="about-heading"
-                className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#111729] leading-tight mb-2"
+                className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#111729] leading-tight mb-2"
               >
-                Greetings
+                {t.title}
               </h2>
               <p className="text-sm sm:text-base font-medium tracking-wider text-[#111729] uppercase mb-8">
-                PT AQNESIA MULTI USAHA
+                {t.companyName}
               </p>
             </div>
 
@@ -61,11 +63,11 @@ export default function AboutUs() {
                 </svg>
               </div>
               <div>
-                <div className="text-[11px] font-semibold text-[#111729] uppercase tracking-wider mb-1">
-                  LICENSED P3MI PLACEMENT COMPANY
+                <div className="text-[11px] font-medium text-[#111729] uppercase tracking-wider mb-1">
+                  {t.subCardTitle}
                 </div>
                 <p className="text-xs text-[#4B5565] leading-relaxed font-normal">
-                  Indonesia Licensed Migrant Worker Placement Company (P3MI) dispatching qualified Indonesian workforce to Taiwan.
+                  {t.subCardBody}
                 </p>
               </div>
             </div>
@@ -74,22 +76,25 @@ export default function AboutUs() {
           {/* ========================================================
               ROW 1, CARD 2 (7 cols): Main Editorial Statement
              ======================================================== */}
-          <div className="lg:col-span-7 relative overflow-hidden rounded-[32px] bg-[#F2F5F7] p-8 sm:p-12 border border-[#E2E8F0]/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-xl hover:border-[#006FF9]/30 hover:-translate-y-1 flex flex-col justify-center group">
+          <div className="lg:col-span-7 relative overflow-hidden rounded-[32px] bg-[#F2F5F7] p-8 sm:p-12 border border-[#E2E8F0]/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-xl hover:border-[#111729]/25 hover:-translate-y-1 flex flex-col justify-center group">
             {/* Flowing Wave Bottom Accent */}
             <CardWaveAccent variant="card-bottom" />
 
             <p className="text-base sm:text-lg lg:text-xl font-normal text-[#334155] leading-relaxed sm:leading-[1.6] relative z-10">
-              Our company, <strong className="text-[#111729] font-semibold">PT AQNESIA MULTI USAHA</strong> as a licensed Indonesian Migrant Worker Placement Company (P3MI), specializes in recruiting and placing qualified human resources in Taiwan across the{" "}
-              <span className="text-[#111729] font-medium">Formal Industrial Sector</span>{" "}
-              and{" "}
-              <span className="text-[#111729] font-medium">Caregiving &amp; Welfare Programs</span>.
+              {t.editorialPrefix}
+              <strong className="text-[#111729] font-medium">{t.companyName}</strong>
+              {t.editorialMid}
+              <span className="text-[#111729] font-medium">{t.editorialProgram1}</span>
+              {t.editorialAnd}
+              <span className="text-[#111729] font-medium">{t.editorialProgram2}</span>
+              {t.editorialSuffix}
             </p>
           </div>
 
           {/* ========================================================
               ROW 2, CARD 3 (4 cols): Workforce Readiness & Supply Commitment
              ======================================================== */}
-          <div className="lg:col-span-4 relative overflow-hidden rounded-[32px] bg-[#F2F5F7] p-7 sm:p-9 border border-[#E2E8F0]/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-xl hover:border-[#006FF9]/30 hover:-translate-y-1 flex flex-col justify-between group">
+          <div className="lg:col-span-4 relative overflow-hidden rounded-[32px] bg-[#F2F5F7] p-7 sm:p-9 border border-[#E2E8F0]/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-xl hover:border-[#111729]/25 hover:-translate-y-1 flex flex-col justify-between group">
             <div>
               <div className="w-10 h-10 rounded-full bg-[#111729] text-white flex items-center justify-center shrink-0 mb-6 shadow-sm group-hover:scale-105 transition-transform">
                 {/* Academic / Graduation Cap Icon */}
@@ -108,7 +113,7 @@ export default function AboutUs() {
               </div>
 
               <p className="text-sm sm:text-[15px] text-[#4B5565] leading-relaxed font-normal">
-                We are committed to providing a reliable supply of pre-screened, work-ready personnel equipped with the skills and readiness that meet your company’s operational requirements in Taiwan.
+                {t.card3}
               </p>
             </div>
           </div>
@@ -116,7 +121,7 @@ export default function AboutUs() {
           {/* ========================================================
               ROW 2, CARD 4 (4 cols): Staff Expertise & Process Support
              ======================================================== */}
-          <div className="lg:col-span-4 relative overflow-hidden rounded-[32px] bg-[#F2F5F7] p-7 sm:p-9 border border-[#E2E8F0]/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-xl hover:border-[#006FF9]/30 hover:-translate-y-1 flex flex-col justify-between group">
+          <div className="lg:col-span-4 relative overflow-hidden rounded-[32px] bg-[#F2F5F7] p-7 sm:p-9 border border-[#E2E8F0]/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-xl hover:border-[#111729]/25 hover:-translate-y-1 flex flex-col justify-between group">
             <div>
               <div className="w-10 h-10 rounded-full bg-[#111729] text-white flex items-center justify-center shrink-0 mb-6 shadow-sm group-hover:scale-105 transition-transform">
                 {/* Users / Team Experience Icon */}
@@ -137,7 +142,7 @@ export default function AboutUs() {
               </div>
 
               <p className="text-sm sm:text-[15px] text-[#4B5565] leading-relaxed font-normal">
-                Furthermore, our staff possess extensive experience and professional expertise, managing the entire placement process from candidate selection, official documentation, to ongoing support in Taiwan. We have built a strong track record with partner employers.
+                {t.card4}
               </p>
             </div>
           </div>
@@ -145,7 +150,7 @@ export default function AboutUs() {
           {/* ========================================================
               ROW 2, CARD 5 (4 cols): Strategic Long-Term Partnership
              ======================================================== */}
-          <div className="lg:col-span-4 relative overflow-hidden rounded-[32px] bg-[#F2F5F7] p-7 sm:p-9 border border-[#E2E8F0]/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-xl hover:border-[#006FF9]/30 hover:-translate-y-1 flex flex-col justify-between group">
+          <div className="lg:col-span-4 relative overflow-hidden rounded-[32px] bg-[#F2F5F7] p-7 sm:p-9 border border-[#E2E8F0]/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-xl hover:border-[#111729]/25 hover:-translate-y-1 flex flex-col justify-between group">
             <div>
               <div className="w-10 h-10 rounded-full bg-[#111729] text-white flex items-center justify-center shrink-0 mb-6 shadow-sm group-hover:scale-105 transition-transform">
                 {/* Link / Partnership Icon */}
@@ -166,7 +171,7 @@ export default function AboutUs() {
               </div>
 
               <p className="text-sm sm:text-[15px] text-[#4B5565] leading-relaxed font-normal">
-                Going forward, we aim to further strengthen our cooperation with Taiwanese companies and accredited overseas recruitment agencies across mutually beneficial areas to build long-term partnerships in Taiwan.
+                {t.card5}
               </p>
             </div>
           </div>
@@ -174,12 +179,7 @@ export default function AboutUs() {
           {/* ========================================================
               ROW 3: Asymmetric Corporate Profile & Official Licenses
              ======================================================== */}
-          <CompanyProfile />
-
-          {/* ========================================================
-              ROW 4, CARD 6 (12 cols): Futuristic Full-Width Closing Banner
-             ======================================================== */}
-
+          <CompanyProfile locale={locale} />
         </div>
       </div>
     </section>

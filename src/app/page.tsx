@@ -1,5 +1,5 @@
-import HomeModule from "@/modules/home";
+import { redirect } from "next/navigation";
 
-export default function HomePage() {
-  return <HomeModule />;
+export default function RootPage() {
+  redirect("/en");
 }

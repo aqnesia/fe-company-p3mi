@@ -9,10 +9,13 @@ import { formatDisplayDate, panelRequest, toDateInputValue } from "./panelClient
 interface DepartureRecord {
   id: number;
   field: string;
+  field_zh?: string;
   date: string;
   location: string;
+  location_zh?: string;
   image: string;
   detail: string;
+  detail_zh?: string;
   sort_order: number;
 }
 
@@ -23,11 +26,13 @@ interface DepartureFormProps {
 
 const EMPTY_FORM = {
   field: "",
+  field_zh: "",
   date: "",
   location: "",
+  location_zh: "",
   image: "",
   detail: "",
-  sort_order: 1,
+  detail_zh: "",
 };
 
 export default function DepartureForm({ mode, departureId }: DepartureFormProps) {
@@ -61,11 +66,13 @@ export default function DepartureForm({ mode, departureId }: DepartureFormProps)
 
       setForm({
         field: res.data.field,
+        field_zh: res.data.field_zh ?? "",
         date: toDateInputValue(res.data.date),
         location: res.data.location,
+        location_zh: res.data.location_zh ?? "",
         image: res.data.image,
         detail: res.data.detail,
-        sort_order: res.data.sort_order,
+        detail_zh: res.data.detail_zh ?? "",
       });
     }
 
@@ -106,7 +113,7 @@ export default function DepartureForm({ mode, departureId }: DepartureFormProps)
         ...form,
         date: formatDisplayDate(form.date),
         image: imageUrl,
-        sort_order: Number(form.sort_order) || 0,
+        sort_order: 0,
       }),
     });
     setSaving(false);
@@ -150,7 +157,7 @@ export default function DepartureForm({ mode, departureId }: DepartureFormProps)
           className="bg-[#F2F5F7] border border-[#E2E8F0] rounded-[24px] p-6 sm:p-8 space-y-5"
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
+            <div className="md:col-span-2">
               <label className="block text-xs font-medium text-[#111729] mb-1.5">
                 Bidang Pekerjaan
               </label>
@@ -190,18 +197,6 @@ export default function DepartureForm({ mode, departureId }: DepartureFormProps)
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] text-sm text-[#111729]"
               />
             </div>
-
-            <div>
-              <label className="block text-xs font-medium text-[#111729] mb-1.5">
-                Urutan Tampil (Sort Order)
-              </label>
-              <input
-                type="number"
-                value={form.sort_order}
-                onChange={(e) => setForm({ ...form, sort_order: Number(e.target.value) })}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] text-sm text-[#111729]"
-              />
-            </div>
           </div>
 
           <PanelImageField
@@ -222,6 +217,58 @@ export default function DepartureForm({ mode, departureId }: DepartureFormProps)
               placeholder="Deskripsi singkat penempatan, jumlah peserta, dan mitra..."
               className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] text-sm text-[#111729]"
             />
+          </div>
+
+          <div className="pt-4 border-t border-[#E2E8F0] space-y-4">
+            <div>
+              <h2 className="text-sm font-medium text-[#111729]">
+                Versi Bahasa Mandarin Tradisional (繁體中文 / Taiwan) — Opsional
+              </h2>
+              <p className="text-xs text-[#475569] mt-0.5">
+                Ditampilkan saat pengunjung memilih bahasa 繁體中文 (`/zh-TW`). Jika dikosongkan, otomatis menampilkan versi utama di atas.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-medium text-[#111729] mb-1.5">
+                  Bidang Pekerjaan (繁體中文)
+                </label>
+                <input
+                  type="text"
+                  value={form.field_zh}
+                  onChange={(e) => setForm({ ...form, field_zh: e.target.value })}
+                  placeholder="製造業作業員"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] text-sm text-[#111729]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-[#111729] mb-1.5">
+                  Lokasi Penempatan (繁體中文)
+                </label>
+                <input
+                  type="text"
+                  value={form.location_zh}
+                  onChange={(e) => setForm({ ...form, location_zh: e.target.value })}
+                  placeholder="台灣台中市"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] text-sm text-[#111729]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-[#111729] mb-1.5">
+                Detail Pop-up (繁體中文)
+              </label>
+              <textarea
+                rows={3}
+                value={form.detail_zh}
+                onChange={(e) => setForm({ ...form, detail_zh: e.target.value })}
+                placeholder="輸入派駐職缺說明、派遣人數與合作企業資訊..."
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] text-sm text-[#111729]"
+              />
+            </div>
           </div>
 
           {error && <p className="text-xs text-red-700">{error}</p>}
